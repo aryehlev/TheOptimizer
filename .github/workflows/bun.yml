@@ -21,6 +21,7 @@ jobs:
       - name: The comparison
         env:
           EXP: ${{ contains(github.event.head_commit.message, '[exp]') && '1' || '' }}
+          BEFORE: ${{ contains(github.event.head_commit.message, '[before]') && '1' || '' }}
         run: |
           mkdir -p out
           { uname -m; lscpu | grep -E "Model name|L1d|L2|L3"; } > out/machine.txt

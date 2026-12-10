@@ -16,6 +16,12 @@
 #
 #   ROUNDS, MID_ROUNDS, BIG_ROUNDS  less work, for trying the script out
 #   CANARY, STABLE                  the two builds of Bun, if they are there already
+#   BEFORE=1                        instead of all that: the canary build of
+#                                   2 December, the last one from before the
+#                                   new compressor, in which both libraries are
+#                                   ports of the C libraries to Rust, next to
+#                                   libdeflate, fastgzip and the canary build
+#   BEFOREBUN                       that build, if it is there already
 set -e
 ROUNDS=${ROUNDS:-40}
 MID_ROUNDS=${MID_ROUNDS:-20}
@@ -40,6 +46,14 @@ if [ -z "$CANARY" ]; then
 fi
 echo "canary: $($CANARY --revision)"
 echo "stable: $($STABLE --revision)"
+if [ -n "$BEFORE" ]; then
+  if [ -z "$BEFOREBUN" ]; then
+    mkdir -p $W/before
+    (cd $W/before && npm init -y > /dev/null 2>&1 && npm install --silent bun@1.4.5-canary.20261202.1 > /dev/null 2>&1)
+    BEFOREBUN=$W/before/node_modules/.bin/bun
+  fi
+  echo "before: $($BEFOREBUN --revision)"
+fi
 
 # fastgzip as it is on its main branch.
 FASTGZIP=b3929a150ae9406cc15df813ac375f833275e9b8
@@ -123,6 +137,38 @@ if [ -n "$EXP" ]; then
     echo "== run $pass: Bun, the canary build, with the search switched off or turned down"
     taskset -c $CPU $CANARY split.js $ROUNDS $S $W/mid/json_16k.bin
   done
+  exit 0
+fi
+
+if [ -n "$BEFORE" ]; then
+  # Bun's ports of libdeflate and of zlib to Rust, from before its present
+  # compressor, next to libdeflate, fastgzip and that compressor.
+  for pass in 1 2; do
+    echo
+    echo "== run $pass: libdeflate and fastgzip"
+    taskset -c $CPU three/target/release/three $ROUNDS $S
+    taskset -c $CPU three/target/release/three $MID_ROUNDS $M
+    taskset -c $CPU three/target/release/three $BIG_ROUNDS $B
+    echo
+    echo "== run $pass: Bun, the build of 2 December"
+    if [ $pass = 1 ]; then export DUMP=$W/dump; else unset DUMP; fi
+    taskset -c $CPU $BEFOREBUN bench.js $ROUNDS $S
+    TINY=0 taskset -c $CPU $BEFOREBUN bench.js $MID_ROUNDS $M
+    TINY=0 taskset -c $CPU $BEFOREBUN bench.js $BIG_ROUNDS $B
+    unset DUMP
+    echo
+    echo "== run $pass: Bun, the canary build"
+    LEVELS=1,2,6,9 taskset -c $CPU $CANARY bench.js $ROUNDS $S
+    TINY=0 LEVELS=1,2,6,9 taskset -c $CPU $CANARY bench.js $MID_ROUNDS $M
+    TINY=0 LEVELS=1,2,6,9 taskset -c $CPU $CANARY bench.js $BIG_ROUNDS $B
+  done
+  # What the build of 2 December wrote, read by another decoder.
+  echo
+  for f in $S $M $B; do
+    name=$(basename $f .bin)
+    python3 -I readback.py $f $W/dump/$name.*.dump | sed "s/^/$name: /"
+  done
+  rm -rf $W/dump
   exit 0
 fi
 
