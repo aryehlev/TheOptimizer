@@ -1,23 +1,23 @@
-tests: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-machine: x86_64, 4 CPUs, AMD EPYC 9V74 80-Core Processor
+tests: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+machine: x86_64, 4 CPUs, Intel(R) Xeon(R) 6975P-C
 other work per request: walks 0 KiB
-  stock                             17.55 us   output 58.1% of input
-  gzip_with                         17.36 us   output 58.1% of input
-  gzip_codes_with                   12.39 us   output 58.7% of input
-  gzip_codes_with,table_order_15    10.34 us   output 58.7% of input
-  gzip_fast_with                     5.78 us   output 59.4% of input
-  gzip_fast_with,table_order_12      5.82 us   output 59.3% of input
+  stock                             18.46 us   output 58.1% of input
+  gzip_with                         17.76 us   output 58.1% of input
+  gzip_codes_with                   12.82 us   output 58.7% of input
+  gzip_codes_with,table_order_15    10.74 us   output 58.7% of input
+  gzip_fast_with                     5.41 us   output 59.4% of input
+  gzip_fast_with,table_order_12      5.38 us   output 59.3% of input
 other work per request: walks 4096 KiB
-  stock                             18.61 us   output 58.1% of input
-  gzip_with                         18.53 us   output 58.1% of input
-  gzip_codes_with                   13.46 us   output 58.7% of input
-  gzip_codes_with,table_order_15    11.90 us   output 58.7% of input
+  stock                             21.31 us   output 58.1% of input
+  gzip_with                         20.76 us   output 58.1% of input
+  gzip_codes_with                   14.31 us   output 58.7% of input
+  gzip_codes_with,table_order_15    13.99 us   output 58.7% of input
   gzip_fast_with                     6.18 us   output 59.4% of input
-  gzip_fast_with,table_order_12      6.29 us   output 59.3% of input
+  gzip_fast_with,table_order_12      6.33 us   output 59.3% of input
 other work per request: walks 65536 KiB
-  stock                             28.42 us   output 58.0% of input
-  gzip_with                         29.32 us   output 58.0% of input
-  gzip_codes_with                   19.67 us   output 58.7% of input
-  gzip_codes_with,table_order_15    58.36 us   output 58.6% of input
-  gzip_fast_with                     9.96 us   output 59.3% of input
-  gzip_fast_with,table_order_12     10.79 us   output 59.2% of input
+  stock                             25.49 us   output 58.0% of input
+  gzip_with                         25.15 us   output 58.0% of input
+  gzip_codes_with                   16.56 us   output 58.7% of input
+  gzip_codes_with,table_order_15    23.89 us   output 58.7% of input
+  gzip_fast_with                     7.52 us   output 59.3% of input
+  gzip_fast_with,table_order_12      7.84 us   output 59.2% of input

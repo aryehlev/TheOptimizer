@@ -1,9 +1,9 @@
-machine: x86_64, AMD EPYC 9V74 80-Core Processor; payloads: /tmp/exp_rtb_single.bin
+machine: x86_64, Intel(R) Xeon(R) 6975P-C; payloads: /tmp/exp_rtb_single.bin
 encoder                                  min_us   med_us     bytes     size    time
-stock                                     18.37    18.40    870103   +0.00%  100.0%
-sessions_off                              17.66    17.68    870103   +0.00%   96.1%
-codes                                     13.01    13.04    879308   +1.06%   70.8%
-codes_128K_as_in_0.3                      10.77    10.78    878804   +1.00%   58.6%
-fast                                       6.21     6.23    889196   +2.19%   33.8%
-fast_16K                                   6.13     6.14    887782   +2.03%   33.4%
-fast_32K                                   6.48     6.48    886696   +1.91%   35.3%
+stock                                     18.36    18.38    870103   +0.00%  100.0%
+sessions_off                              17.78    17.89    870103   +0.00%   96.8%
+codes                                     13.22    13.26    879308   +1.06%   72.0%
+codes_128K_as_in_0.3                      10.97    11.00    878804   +1.00%   59.7%
+fast                                       5.67     5.70    889196   +2.19%   30.9%
+fast_16K                                   5.61     5.64    887782   +2.03%   30.6%
+fast_32K                                   5.63     5.64    886696   +1.91%   30.7%
