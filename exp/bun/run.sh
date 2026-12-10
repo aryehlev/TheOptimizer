@@ -50,8 +50,11 @@ if [ ! -d fastgzip ]; then
 fi
 echo "fastgzip: $(git -C fastgzip rev-parse HEAD)"
 (cd three && cargo build --release > /dev/null 2>&1)
-(cd kp && go mod tidy > /dev/null 2>&1 && go build -o kp . )
-echo "$(cd kp && go version), klauspost/compress $(cd kp && go list -m -f '{{.Version}}' github.com/klauspost/compress)"
+if (cd kp && go mod tidy > /dev/null 2>&1 && go build -o kp .); then
+  echo "$(cd kp && go version), klauspost/compress $(cd kp && go list -m -f '{{.Version}}' github.com/klauspost/compress)"
+else
+  echo "kp: not built"
+fi
 
 # Payloads: the same sets as in ../levels/run.sh.
 python3 "$ROOT/gzlocal/bench/rtbgen.py" $W/rtb 400 6 > /dev/null
@@ -108,6 +111,20 @@ CPU=$(( $(nproc) - 1 ))
 S="$W/rtb_cut500.bin $W/mixed_exchange.bin $W/capture.bin $W/rtb_single.bin $W/rtb_5k.bin"
 M="$W/mid/json_9k.bin $W/rtb_x3.bin $W/mid/json_16k.bin $W/rtb_x6.bin $W/mid/json_30k.bin $W/mid/text_9k.bin $W/mid/text_12k.bin $W/mid/text_24k.bin $W/mid/code_9k.bin $W/mid/code_12k.bin $W/mid/code_24k.bin"
 B="$W/big/req_x12.bin $W/big/req_x24.bin $W/big/req_x100.bin $W/big/text_200k.bin $W/big/code_200k.bin $W/big/mixed_210k.bin"
+
+if [ -n "$EXP" ]; then
+  # Only where the time of Bun's compressor goes, next to fastgzip, on the
+  # small sets and one of 16 KB.
+  for pass in 1 2; do
+    echo
+    echo "== run $pass: libdeflate and fastgzip"
+    taskset -c $CPU three/target/release/three $ROUNDS $S $W/mid/json_16k.bin
+    echo
+    echo "== run $pass: Bun, the canary build, with the search switched off or turned down"
+    taskset -c $CPU $CANARY split.js $ROUNDS $S $W/mid/json_16k.bin
+  done
+  exit 0
+fi
 
 for pass in 1 2; do
   echo
