@@ -1,28 +1,28 @@
-machine: x86_64, Intel(R) Xeon(R) 6975P-C
+machine: x86_64, AMD EPYC 9V74 80-Core Processor
 other memory walked before each call: 0 KiB
-  stock                      18.31 us  100.0% of stock   output +0.00%
-  sessions_off               17.81 us   97.3% of stock   output +0.00%
-  codes                      13.22 us   72.2% of stock   output +1.06%
-  codes_128K_as_in_0.3       10.97 us   59.9% of stock   output +1.00%
-  fast                        5.66 us   30.9% of stock   output +2.19%
-  fast_8K                     5.59 us   30.5% of stock   output +2.26%
-  fast_16K                    5.63 us   30.7% of stock   output +2.03%
-  fast_32K                    5.64 us   30.8% of stock   output +1.91%
+  stock                      18.36 us  100.0% of stock   output +0.00%
+  sessions_off               17.66 us   96.2% of stock   output +0.00%
+  codes                      13.04 us   71.0% of stock   output +1.06%
+  codes_128K_as_in_0.3       10.76 us   58.6% of stock   output +1.00%
+  fast                        6.21 us   33.8% of stock   output +2.19%
+  fast_8K                     6.13 us   33.4% of stock   output +2.26%
+  fast_16K                    6.13 us   33.4% of stock   output +2.03%
+  fast_32K                    6.48 us   35.3% of stock   output +1.91%
 other memory walked before each call: 4096 KiB
-  stock                      20.79 us  100.0% of stock   output +0.00%
-  sessions_off               20.35 us   97.9% of stock   output +0.00%
-  codes                      14.10 us   67.8% of stock   output +1.03%
-  codes_128K_as_in_0.3       13.82 us   66.5% of stock   output +1.00%
-  fast                        6.13 us   29.5% of stock   output +2.19%
-  fast_8K                     6.03 us   29.0% of stock   output +2.24%
-  fast_16K                    6.27 us   30.2% of stock   output +2.02%
-  fast_32K                    6.70 us   32.2% of stock   output +1.88%
+  stock                      18.97 us  100.0% of stock   output +0.00%
+  sessions_off               18.37 us   96.8% of stock   output +0.00%
+  codes                      13.37 us   70.5% of stock   output +1.03%
+  codes_128K_as_in_0.3       11.80 us   62.2% of stock   output +1.00%
+  fast                        6.26 us   33.0% of stock   output +2.19%
+  fast_8K                     6.23 us   32.8% of stock   output +2.24%
+  fast_16K                    6.32 us   33.3% of stock   output +2.02%
+  fast_32K                    6.65 us   35.1% of stock   output +1.88%
 other memory walked before each call: 65536 KiB
-  stock                      22.37 us  100.0% of stock   output +0.00%
-  sessions_off               22.45 us  100.4% of stock   output +0.00%
-  codes                      15.11 us   67.5% of stock   output +1.03%
-  codes_128K_as_in_0.3       15.13 us   67.6% of stock   output +1.00%
-  fast                        6.89 us   30.8% of stock   output +2.19%
-  fast_8K                     6.78 us   30.3% of stock   output +2.25%
-  fast_16K                    7.09 us   31.7% of stock   output +2.02%
-  fast_32K                    7.49 us   33.5% of stock   output +1.89%
+  stock                      23.41 us  100.0% of stock   output +0.00%
+  sessions_off               22.92 us   97.9% of stock   output +0.00%
+  codes                      16.81 us   71.8% of stock   output +1.03%
+  codes_128K_as_in_0.3       41.76 us  178.4% of stock   output +1.00%
+  fast                        8.35 us   35.7% of stock   output +2.19%
+  fast_8K                     8.34 us   35.6% of stock   output +2.25%
+  fast_16K                    8.77 us   37.5% of stock   output +2.02%
+  fast_32K                    9.37 us   40.0% of stock   output +1.89%

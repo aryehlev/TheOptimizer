@@ -1,9 +1,9 @@
-machine: aarch64, Neoverse-N2; payloads: /tmp/exp_rtb_single.bin
+machine: aarch64, Neoverse-V3; payloads: /tmp/exp_rtb_single.bin
 encoder                                  min_us   med_us     bytes     size    time
-stock                                     17.75    17.78    870103   +0.00%  100.0%
-sessions_off                              17.76    17.80    870103   +0.00%  100.1%
-codes                                     13.25    13.27    879308   +1.06%   74.6%
-codes_128K_as_in_0.3                      12.08    12.11    878804   +1.00%   68.1%
-fast                                       5.89     5.90    889196   +2.19%   33.2%
-fast_16K                                   5.87     5.88    887782   +2.03%   33.1%
-fast_32K                                   6.00     6.02    886696   +1.91%   33.8%
+stock                                     14.87    14.88    870103   +0.00%  100.0%
+sessions_off                              14.02    14.03    870103   +0.00%   94.3%
+codes                                     10.31    10.33    879308   +1.06%   69.3%
+codes_128K_as_in_0.3                       9.40     9.43    878804   +1.00%   63.2%
+fast                                       4.48     4.49    889196   +2.19%   30.1%
+fast_16K                                   4.46     4.47    887782   +2.03%   30.0%
+fast_32K                                   4.61     4.62    886696   +1.91%   31.0%
