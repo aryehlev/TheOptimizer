@@ -1,2 +1,4 @@
 fastgzip/
 target/
+kp/kp
+kp/go.sum

@@ -9,6 +9,8 @@
 #               "libdeflate"` is still libdeflate 1.26 itself, for what the
 #               way through JavaScript adds
 #   readback.py what the canary build wrote, read back by zlib
+#   kp/         klauspost/compress gzip and Go's own, each writer made once
+#               for a level and reset for every payload
 #
 # All rows are the best of ROUNDS passes over a set, per payload, on one CPU.
 #
@@ -48,6 +50,8 @@ if [ ! -d fastgzip ]; then
 fi
 echo "fastgzip: $(git -C fastgzip rev-parse HEAD)"
 (cd three && cargo build --release > /dev/null 2>&1)
+(cd kp && go mod tidy > /dev/null 2>&1 && go build -o kp . )
+echo "$(cd kp && go version), klauspost/compress $(cd kp && go list -m -f '{{.Version}}' github.com/klauspost/compress)"
 
 # Payloads: the same sets as in ../levels/run.sh.
 python3 "$ROOT/gzlocal/bench/rtbgen.py" $W/rtb 400 6 > /dev/null
@@ -111,6 +115,11 @@ for pass in 1 2; do
   taskset -c $CPU three/target/release/three $ROUNDS $S
   taskset -c $CPU three/target/release/three $MID_ROUNDS $M
   taskset -c $CPU three/target/release/three $BIG_ROUNDS $B
+  echo
+  echo "== run $pass: klauspost/compress and Go's compress/gzip"
+  taskset -c $CPU kp/kp $ROUNDS $S
+  taskset -c $CPU kp/kp $MID_ROUNDS $M
+  taskset -c $CPU kp/kp $BIG_ROUNDS $B
   echo
   echo "== run $pass: Bun, the canary build"
   if [ $pass = 1 ]; then export DUMP=$W/dump; else unset DUMP; fi
