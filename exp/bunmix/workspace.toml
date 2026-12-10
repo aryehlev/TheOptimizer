@@ -1,0 +1,21 @@
+[workspace]
+resolver = "3"
+members = ["crates/bun_alloc", "crates/bun_highway", "crates/bun_deflate", "mix"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+
+[workspace.lints]
+
+[workspace.dependencies]
+thiserror = "2"
+bun_alloc = { path = "crates/bun_alloc" }
+bun_highway = { path = "crates/bun_highway" }
+bun_deflate = { path = "crates/bun_deflate" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
