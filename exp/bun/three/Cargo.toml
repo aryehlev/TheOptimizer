@@ -1,0 +1,14 @@
+[package]
+name = "three"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+# unmodified libdeflate
+gzlocal = { path = "../../../gzlocal", features = ["stock"] }
+# fastgzip as it is on its main branch (run.sh fetches it)
+fastgzip = { path = "../fastgzip" }
+flate2 = "1"
+
+[profile.release]
+debug = 1

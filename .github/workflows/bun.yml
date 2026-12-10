@@ -1,0 +1,48 @@
+name: fastgzip next to Bun's DEFLATE
+on:
+  push:
+    branches: [gzlocal-arm-bench]
+    paths: ['exp/bun/**', '.github/workflows/bun.yml']
+permissions:
+  contents: write
+jobs:
+  bun:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust
+        run: |
+          command -v cargo || { curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal; echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"; }
+      - name: The comparison
+        run: |
+          mkdir -p out
+          { uname -m; lscpu | grep -E "Model name|L1d|L2|L3"; } > out/machine.txt
+          sh exp/bun/run.sh 2>&1 | tee out/bun.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bun-${{ matrix.runner }}
+          path: out/
+  publish:
+    needs: [bun]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+          pattern: bun-ubuntu-*
+      - name: Commit the results to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "Results: fastgzip next to Bun's DEFLATE [skip ci]" || exit 0
+          git pull --rebase
+          git push
